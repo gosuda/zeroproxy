@@ -118,7 +118,8 @@ jobs:
     name: Publish to npm via OIDC Trusted Publishing
     needs: [build, verify]
     if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'push' || inputs.dry_run == false)
-    runs-on: depot-ubuntu-24.04
+    # npm trusted publishing and provenance require a GitHub-hosted runner.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
       name: npm-publish
